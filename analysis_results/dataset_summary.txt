@@ -1,0 +1,5 @@
+Dataset Shape: (253680, 22)
+Missing Values: 0
+Duplicate Records: 24206
+Non-Diabetic Records: 218334
+Diabetic Records: 35346

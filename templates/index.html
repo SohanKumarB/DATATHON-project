@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diabetes Risk Intelligence</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=5">
+
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="#home" class="logo">✚ Diabetes<span>Risk</span></a>
+
+        <button id="menuToggle" class="menu-toggle">☰</button>
+
+        <nav class="nav-links">
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#datasets">Datasets</a>
+            <a href="#assessment">Risk Assessment</a>
+            <a href="#prevention">Prevention</a>
+        </nav>
+
+        <a href="#assessment" class="nav-button">Check Risk ↗</a>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div>
+            <span class="eyebrow">DATA-DRIVEN HEALTHCARE INSIGHTS</span>
+
+            <h1>Understand Your Health.
+                <span>Explore the Data.</span>
+            </h1>
+
+            <p>
+                Explore diabetes-related health indicators through
+                data analytics and machine-learning classification.
+            </p>
+
+            <a href="#assessment" class="primary-button">
+                Start Assessment →
+            </a>
+        </div>
+
+        <div class="hero-card interactive-card" data-tray-jump="features" role="button" tabindex="0" aria-label="View all 21 health indicators">
+            <span>HEALTH INTELLIGENCE</span>
+            <h2>Diabetes Insights</h2>
+            <div class="hero-number">21</div>
+            <p>Health Indicators</p>
+            <div class="hero-stats">
+                <div class="hero-stat-item" data-tray-jump="datasets" role="button" tabindex="0"><strong>3</strong><small>Datasets</small></div>
+                <div class="hero-stat-item" data-tray-jump="models" role="button" tabindex="0"><strong>ML</strong><small>Models</small></div>
+                <div class="hero-stat-item" data-tray-jump="features" role="button" tabindex="0"><strong>21</strong><small>Features</small></div>
+            </div>
+            <span class="card-hint">Click to inspect indicators ▾</span>
+        </div>
+    </section>
+
+    <!-- STATISTICS TRAY -->
+    <section class="stats" id="statsTray" aria-label="Interactive statistics tray">
+        <div class="tray-item" data-tray="records" role="button" tabindex="0" aria-expanded="false">
+            <strong id="totalRecords">Loading...</strong>
+            <span>Dataset Records</span>
+            <small class="tray-hint">Click for breakdown ▾</small>
+        </div>
+        <div class="tray-item" data-tray="datasets" role="button" tabindex="0" aria-expanded="false">
+            <strong>3</strong>
+            <span>Datasets</span>
+            <small class="tray-hint">Click for overview ▾</small>
+        </div>
+        <div class="tray-item" data-tray="features" role="button" tabindex="0" aria-expanded="false">
+            <strong>21</strong>
+            <span>Features</span>
+            <small class="tray-hint">Click for feature list ▾</small>
+        </div>
+        <div class="tray-item" data-tray="models" role="button" tabindex="0" aria-expanded="false">
+            <strong>ML</strong>
+            <span>Prediction Models</span>
+            <small class="tray-hint">Click for model info ▾</small>
+        </div>
+    </section>
+
+    <div id="trayDetailPanel" class="detail-drawer" hidden aria-live="polite"></div>
+
+    <!-- ABOUT -->
+    <section class="section" id="about">
+        <div class="section-heading">
+            <span class="eyebrow">ABOUT THE PROJECT</span>
+            <h2>Making Healthcare Data <span>Meaningful</span></h2>
+            <p>
+                An educational platform for exploring diabetes-related
+                health data, model performance and classification. Click any card below for details.
+            </p>
+        </div>
+
+        <div class="three-grid">
+            <article class="info-card interactive-card" data-about="analysis" role="button" tabindex="0" aria-expanded="false">
+                <h3>Data Analysis</h3>
+                <p>Explore records, features, missing values and class distribution.</p>
+                <span class="card-hint">Click for details ▾</span>
+            </article>
+
+            <article class="info-card interactive-card" data-about="ml" role="button" tabindex="0" aria-expanded="false">
+                <h3>Machine Learning</h3>
+                <p>Train and evaluate classification models using health indicator datasets.</p>
+                <span class="card-hint">Click for details ▾</span>
+            </article>
+
+            <article class="info-card interactive-card" data-about="awareness" role="button" tabindex="0" aria-expanded="false">
+                <h3>Health Awareness</h3>
+                <p>Understand the role of health indicators in the dataset.</p>
+                <span class="card-hint">Click for details ▾</span>
+            </article>
+        </div>
+
+        <div id="aboutDetailPanel" class="detail-drawer" hidden aria-live="polite"></div>
+    </section>
+
+    <!-- DATASETS -->
+    <section class="section pale" id="datasets">
+
+        <div class="section-heading">
+            <span class="eyebrow">DATA EXPLORATION</span>
+            <h2>Explore the <span>Datasets</span></h2>
+            <p>Click any dataset card below to inspect live statistics, health indicators, and model performance.</p>
+        </div>
+
+        <div class="three-grid">
+            <article class="info-card interactive-card" data-dataset="diabetes_012" role="button" tabindex="0" aria-expanded="false">
+                <span>01</span>
+                <h3>Diabetes 012</h3>
+                <p>Three-class classification.</p>
+                <strong>253,680 Records</strong>
+                <span class="card-hint">Click to inspect dataset ▾</span>
+            </article>
+
+            <article class="info-card interactive-card" data-dataset="binary_5050" role="button" tabindex="0" aria-expanded="false">
+                <span>02</span>
+                <h3>Binary 50/50</h3>
+                <p>Balanced binary classification.</p>
+                <strong>70,692 Records</strong>
+                <span class="card-hint">Click to inspect dataset ▾</span>
+            </article>
+
+            <article class="info-card interactive-card" data-dataset="binary_full" role="button" tabindex="0" aria-expanded="false">
+                <span>03</span>
+                <h3>Binary Full</h3>
+                <p>Original binary classification.</p>
+                <strong>253,680 Records</strong>
+                <span class="card-hint">Click to inspect dataset ▾</span>
+            </article>
+        </div>
+
+        <div id="datasetDetailPanel" class="detail-drawer" hidden aria-live="polite"></div>
+
+        <div class="button-row">
+            <button id="exploreDatasets" class="primary-button">
+                Explore Data Analysis →
+            </button>
+
+            <button id="compareDatasets" class="secondary-button">
+                Compare All Datasets
+            </button>
+        </div>
+
+        <div id="analysisPanel" class="result-panel" hidden>
+            <h3>Dataset Analysis Results</h3>
+            <p id="analysisMessage" aria-live="polite"></p>
+            <div id="analysisStats" class="analysis-stats"></div>
+            <div id="datasetCharts"></div>
+        </div>
+
+        <div id="comparisonPanel" class="result-panel" hidden>
+            <h3>Dataset Comparison</h3>
+            <p id="comparisonMessage"></p>
+            <div id="comparisonResult"></div>
+        </div>
+
+        <div id="metricsPanel" class="result-panel">
+            <h3>Machine Learning Model Evaluation</h3>
+            <p id="metricsMessage">Click below to load model evaluation results.</p>
+            <button id="loadMetrics" class="secondary-button">
+                View Model Performance
+            </button>
+            <div id="metricsResult"></div>
+        </div>
+
+    </section>
+
+    <!-- RISK ASSESSMENT -->
+    <section class="section" id="assessment">
+
+        <div class="section-heading">
+            <span class="eyebrow">MACHINE LEARNING</span>
+            <h2>Diabetes Risk <span>Assessment</span></h2>
+            <p>Enter dataset-compatible values to test the trained classification model.</p>
+        </div>
+
+        <form id="riskForm" class="assessment-form">
+
+            <h3>Health Information</h3>
+            <p class="form-intro">Enter the requested information below.</p>
+
+            <div class="form-group full-width">
+                <label for="datasetSelect">Select Prediction Model</label>
+                <select id="datasetSelect" name="dataset" required>
+                    <option value="diabetes_012">Diabetes 012</option>
+                    <option value="binary_5050">Binary 50/50</option>
+                    <option value="binary_full">Binary Full</option>
+                </select>
+            </div>
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>High Blood Pressure</label>
+                    <select name="HighBP" required>
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>High Cholesterol</label>
+                    <select name="HighChol" required>
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Cholesterol Check</label>
+                    <select name="CholCheck" required>
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>BMI</label>
+                    <input type="number" name="BMI" min="1" max="100" step="0.1" placeholder="Enter BMI" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Smoker</label>
+                    <select name="Smoker" required>
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>History of Stroke</label>
+                    <select name="Stroke" required>
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Heart Disease</label>
+                    <select name="HeartDiseaseorAttack" required>
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Physical Activity</label>
+                    <select name="PhysActivity" required>
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Consume Fruits</label>
+                    <select name="Fruits" required>
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Consume Vegetables</label>
+                    <select name="Veggies" required>
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Heavy Alcohol Consumption</label>
+                    <select name="HvyAlcoholConsump" required>
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Healthcare Access</label>
+                    <select name="AnyHealthcare" required>
+                        <option value="1">Yes</option>
+                        <option value="0">No</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Unable to See Doctor Due to Cost</label>
+                    <select name="NoDocbcCost" required>
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>General Health</label>
+                    <select name="GenHlth" required>
+                        <option value="1">Excellent</option>
+                        <option value="2">Very Good</option>
+                        <option value="3" selected>Good</option>
+                        <option value="4">Fair</option>
+                        <option value="5">Poor</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Mental Health Days (0–30)</label>
+                    <input type="number" name="MentHlth" min="0" max="30" value="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Physical Health Days (0–30)</label>
+                    <input type="number" name="PhysHlth" min="0" max="30" value="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Difficulty Walking</label>
+                    <select name="DiffWalk" required>
+                        <option value="0">No</option>
+                        <option value="1">Yes</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Sex (as recorded in dataset)</label>
+                    <select name="Sex" required>
+                        <option value="0">Female</option>
+                        <option value="1">Male</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Age Category (1–13)</label>
+                    <input type="number" name="Age" min="1" max="13" value="8" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Education (1–6)</label>
+                    <input type="number" name="Education" min="1" max="6" value="4" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Income Category (1–8)</label>
+                    <input type="number" name="Income" min="1" max="8" value="5" required>
+                </div>
+
+            </div>
+
+            <button type="submit" id="predictButton" class="primary-button submit-button">
+                Analyze Health Indicators →
+            </button>
+
+            <div id="predictionResult" class="prediction-result" aria-live="polite" hidden></div>
+
+            <div class="medical-disclaimer" role="note">
+                <strong>Medical Disclaimer:</strong> All outputs from Diabetes Risk Intelligence are educational machine-learning classification estimates based on BRFSS 2015 survey indicators and are <strong>not</strong> medical diagnoses. Always consult a qualified healthcare professional for clinical evaluation or medical advice.
+            </div>
+
+        </form>
+
+    </section>
+
+    <!-- PREVENTION -->
+    <section class="section pale" id="prevention">
+        <div class="section-heading">
+            <span class="eyebrow">HEALTH AWARENESS</span>
+            <h2>Understand Healthy <span>Habits</span></h2>
+            <p>Click any preventive health card below to see how it relates to the BRFSS indicators.</p>
+        </div>
+
+        <div class="three-grid">
+            <article class="info-card interactive-card" data-prevention="nutrition" role="button" tabindex="0" aria-expanded="false">
+                <h3>Balanced Nutrition</h3>
+                <p>Learn about balanced food choices and healthy eating habits.</p>
+                <span class="card-hint">Click for insights ▾</span>
+            </article>
+
+            <article class="info-card interactive-card" data-prevention="activity" role="button" tabindex="0" aria-expanded="false">
+                <h3>Physical Activity</h3>
+                <p>Explore how regular activity supports general well-being.</p>
+                <span class="card-hint">Click for insights ▾</span>
+            </article>
+
+            <article class="info-card interactive-card" data-prevention="checkups" role="button" tabindex="0" aria-expanded="false">
+                <h3>Health Checkups</h3>
+                <p>Learn why appropriate health checkups matter.</p>
+                <span class="card-hint">Click for insights ▾</span>
+            </article>
+        </div>
+
+        <div id="preventionDetailPanel" class="detail-drawer" hidden aria-live="polite"></div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <h2>Diabetes Risk Intelligence</h2>
+        <p>Data-driven healthcare insights for educational awareness.</p>
+
+        <button id="downloadReport" class="primary-button">
+            Download Project Report
+        </button>
+
+        <p class="footer-copy">© 2026 Diabetes Risk Intelligence</p>
+    </footer>
+
+    <!-- REPORT POPUP -->
+    <div id="reportModal" class="report-modal" hidden>
+        <div class="modal-content">
+            <h2>Your Project Report Is Ready!</h2>
+            <p>Would you like to download the latest report?</p>
+
+            <div class="button-row">
+                <button id="confirmReport" class="primary-button">
+                    Yes, Download
+                </button>
+
+                <button id="skipReport" class="secondary-button">
+                    Maybe Later
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}?v=6"></script>
+
+</body>
+
+</html>

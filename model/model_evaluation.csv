@@ -1,0 +1,4 @@
+Dataset,Records,Features,Accuracy,Precision,Recall,F1 Score
+Diabetes_012,253680,21,64.58,44.56,52.42,42.69
+Binary_50_50,70692,21,74.58,74.61,74.58,74.57
+Binary_Full,253680,21,73.15,63.01,74.39,63.23
